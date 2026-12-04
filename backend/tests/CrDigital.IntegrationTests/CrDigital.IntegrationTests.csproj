@@ -24,4 +24,9 @@
     <ProjectReference Include="..\..\src\CrDigital.Api\CrDigital.Api.csproj" />
   </ItemGroup>
 
+
+  <ItemGroup>
+    <None Include="dados.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

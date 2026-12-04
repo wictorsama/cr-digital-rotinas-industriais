@@ -1,0 +1,24 @@
+INSERT INTO planta (id, nome, codigo, ativa) VALUES (1, 'Alfa', 'PL-01', true), (2, 'Beta', 'PL-02', true);
+INSERT INTO pessoa (id, nome, email, cargo, planta_id) VALUES
+ (1, 'Pessoa Um', 'um@simulado.local', 'Operador de Linha', 1),
+ (2, 'Pessoa Dois', 'dois@simulado.local', 'Técnico de Processo', 1),
+ (3, 'Pessoa Três', 'tres@simulado.local', 'Supervisor de Turno', 1),
+ (4, 'Pessoa Quatro', 'quatro@simulado.local', 'Coordenador de Área', 2);
+INSERT INTO pilar (id, descricao, ordem) VALUES (1, 'Segurança', 2), (2, 'Qualidade', 1);
+INSERT INTO indicador (id, nome, unidade, meta, limite_verde, limite_amarelo) VALUES
+ (1, 'Delay', '%', 8, 4, 8), (2, 'Speed Loss', '%', 10, 5, 10), (3, 'Waste', '%', 5, 2.5, 5), (4, 'OEE', '%', 85, 85, 75);
+
+INSERT INTO reuniao (id, planta_id, nivel, data_reuniao, dia_semana, inicio, fim, status, campo_timer_segundos, resumo_texto) VALUES
+ (1, 1, 'N1', '2026-03-10', 'terça-feira', '2026-03-10 07:00:00', '2026-03-10 07:45:00', 'CONCLUIDA', 601, 'Síntese 1'),
+ (2, 1, 'N2', '2026-03-10', 'terça-feira', '2026-03-10 15:00:00', '2026-03-10 15:45:00', 'CONCLUIDA', 800, 'Síntese 2'),
+ (3, 2, 'N1', '2026-03-11', 'quarta-feira', '2026-03-11 23:00:00', '2026-03-11 23:40:00', 'AGENDADA', 0, NULL);
+INSERT INTO reuniao_usuario (reuniao_id, pessoa_id, presente, papel) VALUES
+ (1, 3, false, NULL), (1, 1, true, 'Facilitador'), (1, 2, true, 'Secretário');
+INSERT INTO reuniao_pilar (reuniao_id, pilar_id, timer_segundos, observacao) VALUES (1, 1, 100, 'Obs segurança'), (1, 2, 150, 'Obs qualidade');
+INSERT INTO plano_acao (id, reuniao_id, planta_id, dono_id, descricao, prazo, status, semaforo, concluido) VALUES
+ (1, 1, 1, 2, 'Plano aberto', '2026-04-01', 'EM_ANDAMENTO', 'VERMELHO', false),
+ (2, 1, 1, NULL, 'Plano concluído', '2026-03-20', 'CONCLUIDO', 'VERDE', true),
+ (3, 1, 1, 1, 'Plano cancelado', NULL, 'CANCELADO', 'AMARELO', false);
+INSERT INTO piap (id, planta_id, reuniao_id, criado_por, problema, impacto, acao_imediata, top3, go_and_see, suporte_solicitado, status, criado_em) VALUES
+ (1, 1, 1, 1, 'Problema 1', 'Parada de linha', 'Contenção 1', true, true, true, 'ABERTO', '2026-03-10 08:15:00'),
+ (2, 1, 1, NULL, 'Problema 2', 'Sem efeito', 'Contenção 2', false, false, false, 'CONCLUIDO', '2026-03-10 08:20:00');

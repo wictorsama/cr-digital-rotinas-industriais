@@ -14,6 +14,8 @@ public static class Registro
         servicos.AddNpgsqlDataSource(ConexaoConfig.MontarConnectionString(config));
         servicos.AddScoped<ExecutorSql>();
         servicos.AddScoped<ISaudeRepositorio, SaudeRepositorio>();
+        servicos.AddScoped<IReunioesRepositorio, ReunioesRepositorio>();
+        servicos.AddScoped<IPlantasRepositorio, PlantasRepositorio>();
         return servicos;
     }
 }
