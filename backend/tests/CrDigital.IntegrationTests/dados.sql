@@ -38,3 +38,19 @@ INSERT INTO meta_indicador (id, planta_id, indicador_id, periodo, valor, tipo_pe
  (1, 1, 4, '2026-03-10', '85', 'DIA'),
  (2, 1, 4, '2026-03-10', '88', 'MES'),
  (3, 1, 1, '2026-03-10', 'sem meta', NULL);
+
+-- PIAPS 3 a 5: sem filhos e cadeia de escalonamento
+INSERT INTO piap (id, planta_id, reuniao_id, criado_por, problema, impacto, acao_imediata, top3, go_and_see, suporte_solicitado, status, criado_em) VALUES
+ (3, 1, 2, 2, 'Problema 3', NULL, NULL, false, false, false, 'EM_ANALISE', '2026-03-10 08:25:00'),
+ (4, 2, 3, 4, 'Problema 4', 'Perda de velocidade', 'Contenção 4', false, false, true, 'ABERTO', '2026-03-11 08:15:00');
+INSERT INTO escalonamento (id, piap_id, nivel_origem, nivel_destino, campo_escalonado_id, motivo, criado_em) VALUES
+ (1, 1, 'N1', 'N2', NULL, 'Subida 1', '2026-03-10 09:00:00'),
+ (2, 1, 'N2', 'N3', 1, 'Subida 2', '2026-03-10 11:00:00'),
+ (3, 1, 'N3', 'N4', 2, 'Subida 3', '2026-03-10 13:00:00'),
+ (4, 1, 'N4', 'N5', 3, 'Subida 4', '2026-03-10 15:00:00'),
+ (10, 4, 'N1', 'N3', 11, 'Ciclo A', '2026-03-11 09:00:00'),
+ (11, 4, 'N3', 'N1', 10, 'Ciclo B', '2026-03-11 10:00:00'),
+ (12, 4, 'N2', 'N2', 999, 'Anterior inexistente', '2026-03-11 11:00:00');
+INSERT INTO comentario (id, entidade_tipo, entidade_id, pessoa_id, texto, criado_em)
+SELECT n, 'PIAP', 1, CASE WHEN n = 7 THEN NULL ELSE 2 END, 'Comentário PIAP ' || n, timestamp '2026-03-10 12:00:00' + n * interval '1 minute'
+FROM generate_series(1, 7) AS n;

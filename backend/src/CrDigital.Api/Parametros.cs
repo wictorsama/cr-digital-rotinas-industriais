@@ -59,6 +59,21 @@ public static class Parametros
             : throw new ParametroInvalidoException(new ErroResposta(mensagem) { ValoresAceitos = NiveisAceitos });
     }
 
+    public static string? Status(string? texto)
+    {
+        if (string.IsNullOrWhiteSpace(texto)) return null;
+        var status = texto.Trim().ToUpperInvariant();
+        return status.All(c => char.IsAsciiLetterOrDigit(c) || c == '_') ? status : throw Invalido("Filtro de status inválido");
+    }
+
+    /// <summary>Valores não reconhecidos não filtram.</summary>
+    public static bool? Top3(string? texto) => texto?.Trim().ToLowerInvariant() switch
+    {
+        "true" or "1" or "sim" => true,
+        "false" or "0" or "nao" => false,
+        _ => null
+    };
+
     // NumberStyles.None aceita apenas dígitos: sinal, ponto e valores fora do tipo são recusados.
     private static bool Inteiro(string texto, out int valor) =>
         int.TryParse(texto.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out valor);

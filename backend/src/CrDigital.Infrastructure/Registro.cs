@@ -17,6 +17,7 @@ public static class Registro
         servicos.AddScoped<IReunioesRepositorio, ReunioesRepositorio>();
         servicos.AddScoped<IPlantasRepositorio, PlantasRepositorio>();
         servicos.AddScoped<IDashboardRepositorio, DashboardRepositorio>();
+        servicos.AddScoped<IPiapsRepositorio, PiapsRepositorio>();
         return servicos;
     }
 }

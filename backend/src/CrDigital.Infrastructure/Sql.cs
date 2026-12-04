@@ -19,4 +19,17 @@ internal static class Sql
         coalesce({a}.status, 'ABERTA') AS status, coalesce({a}.campo_timer_segundos, 0) AS campo_timer_segundos,
         coalesce({a}.resumo_texto, '') AS resumo_texto
         """;
+
+    public static string ColunasPiap(string a) => $"""
+        {a}.id, {a}.criado_por, coalesce({a}.problema, '') AS problema, coalesce({a}.impacto, '') AS impacto,
+        coalesce({a}.acao_imediata, '') AS acao_imediata, coalesce({a}.top3, false) AS top3,
+        coalesce({a}.go_and_see, false) AS go_and_see, coalesce({a}.suporte_solicitado, false) AS suporte_solicitado,
+        coalesce({a}.status, '') AS status, {DataHora(a + ".criado_em")} AS criado_em
+        """;
+
+    public static string ColunasEscalonamento(string a) => $"""
+        {a}.id, {a}.piap_id, coalesce({a}.nivel_origem, '') AS nivel_origem,
+        coalesce({a}.nivel_destino, '') AS nivel_destino, {a}.campo_escalonado_id,
+        coalesce({a}.motivo, '') AS motivo, {DataHora(a + ".criado_em")} AS criado_em
+        """;
 }
