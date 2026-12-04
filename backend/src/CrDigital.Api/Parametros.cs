@@ -50,13 +50,14 @@ public static class Parametros
             ? id
             : throw Invalido("ID de reunião inválido");
 
-    public static string? Nivel(string? texto, string mensagem)
+    public static string? Nivel(string? texto, string mensagem, bool listarAceitos = true)
     {
         if (string.IsNullOrWhiteSpace(texto)) return null;
         var nivel = texto.Trim().ToUpperInvariant();
         return NiveisAceitos.Contains(nivel)
             ? nivel
-            : throw new ParametroInvalidoException(new ErroResposta(mensagem) { ValoresAceitos = NiveisAceitos });
+            : throw new ParametroInvalidoException(
+                new ErroResposta(mensagem) { ValoresAceitos = listarAceitos ? NiveisAceitos : null });
     }
 
     public static string? Status(string? texto)

@@ -20,6 +20,7 @@ app.MapSaude();
 app.MapReunioes();
 app.MapDashboard();
 app.MapPiaps();
+app.MapEscalonamentos();
 app.MapFallback("{**caminho}", (HttpContext contexto) =>
     Results.Json(new ErroResposta("Rota não encontrada") { Caminho = contexto.Request.Path }, statusCode: 404));
 

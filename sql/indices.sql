@@ -16,3 +16,7 @@ CREATE INDEX IF NOT EXISTS ix_piap_status ON piap (upper(status), id);
 CREATE INDEX IF NOT EXISTS ix_piap_top3 ON piap (top3, id);
 CREATE INDEX IF NOT EXISTS ix_escalonamento_piap ON escalonamento (piap_id, id);
 CREATE INDEX IF NOT EXISTS ix_comentario_entidade ON comentario (entidade_tipo, entidade_id, criado_em DESC, id DESC);
+
+-- Trilha de escalonamentos: filtros por nível
+CREATE INDEX IF NOT EXISTS ix_escalonamento_origem ON escalonamento (nivel_origem, id);
+CREATE INDEX IF NOT EXISTS ix_escalonamento_destino ON escalonamento (nivel_destino, id);
