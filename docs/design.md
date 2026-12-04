@@ -89,6 +89,7 @@ Ordenação das listas: `id` crescente, como no legado. Snapshots: `periodo` e `
 - `prioridade` (P0–P3) em cada PIAP, `status_tempo` em cada reunião, `saude_operacional` no dashboard. São regras que o legado calcula e só guarda em memória.
 - `cadeia_anterior` em cada escalonamento: todos os elos anteriores, do mais próximo ao mais antigo. `escalonamento_anterior` continua igual.
 - `tipo_movimento` em cada escalonamento (direto, acelerado, emergencial, reabertura ou devolução).
+- `criado_por` (id, nome e cargo) em cada PIAP do resumo, ao lado do `criado_por_id` herdado: o autor nem sempre está na lista de participantes.
 - `meta` em cada indicador do resumo (pedido em `use-cases.md` §3.6 e ausente no legado).
 
 ### 6.2 Diferenças intencionais

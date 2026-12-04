@@ -46,7 +46,7 @@ public static class MontagemResumo
         comentarios.Select(c => new ComentarioDoPlano(c.Texto, c.CriadoEm)).ToList());
 
     private static PiapDaReuniao Piap(PiapDados p, IEnumerable<EscalonamentoDados> cadeia) => new(
-        p.Id, p.CriadoPor, p.Problema, p.Impacto, p.AcaoImediata, p.Top3, p.GoAndSee, p.SuporteSolicitado,
+        p.Id, p.CriadoPor, MontagemPiaps.Autor(p), p.Problema, p.Impacto, p.AcaoImediata, p.Top3, p.GoAndSee, p.SuporteSolicitado,
         p.Status, p.CriadoEm,
         cadeia.Select(e => new EscalonamentoNoResumo(e.Id, e.NivelOrigem, e.NivelDestino, e.CampoEscalonadoId, e.Motivo)).ToList());
 }

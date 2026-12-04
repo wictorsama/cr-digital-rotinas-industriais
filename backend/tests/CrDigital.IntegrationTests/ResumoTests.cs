@@ -25,7 +25,7 @@ public class ResumoTests(BancoFixture banco)
         Chaves("id,nome,cargo", plano.GetProperty("dono"));
         Chaves("texto,criado_em", plano.GetProperty("comentarios")[0]);
         var piap = corpo.GetProperty("piaps")[0];
-        Chaves("id,criado_por_id,problema,impacto,acao_imediata,top3,go_and_see,suporte_solicitado,status,criado_em,escalonamentos", piap);
+        Chaves("id,criado_por_id,criado_por,problema,impacto,acao_imediata,top3,go_and_see,suporte_solicitado,status,criado_em,escalonamentos", piap);
         Chaves("id,nivel_origem,nivel_destino,campo_escalonado_id,motivo", piap.GetProperty("escalonamentos")[0]);
         Chaves("id,autor,texto,criado_em", corpo.GetProperty("comentarios")[0]);
         Assert.Equal(1, corpo.Numero("consultas_sql"));
@@ -61,6 +61,18 @@ public class ResumoTests(BancoFixture banco)
         var comentarios = corpo.GetProperty("comentarios");
         Assert.Equal([21L, 22L], comentarios.Ids());
         Assert.Equal("N/A", comentarios.ComId(22).Texto("autor"));
+    }
+
+    [Fact]
+    public async Task Piap_traz_o_autor_mesmo_que_nao_tenha_participado_da_reuniao()
+    {
+        // A reunião 2 não tem presença registrada; o PIAP 3 foi criado pela pessoa 2.
+        var autor = (await Resumo(2)).GetProperty("piaps").ComId(3).GetProperty("criado_por");
+
+        Assert.Equal(2, autor.Numero("id"));
+        Assert.Equal("Pessoa Dois", autor.Texto("nome"));
+        Assert.Equal("Técnico de Processo", autor.Texto("cargo"));
+        Assert.Equal(JsonValueKind.Null, (await Resumo()).GetProperty("piaps").ComId(2).GetProperty("criado_por").ValueKind);
     }
 
     [Fact]

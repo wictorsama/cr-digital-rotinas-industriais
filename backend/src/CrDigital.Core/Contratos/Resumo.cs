@@ -23,7 +23,7 @@ public record PlanoItem(
 public record EscalonamentoNoResumo(long Id, string NivelOrigem, string NivelDestino, long? CampoEscalonadoId, string Motivo);
 
 public record PiapDaReuniao(
-    long Id, int? CriadoPorId, string Problema, string Impacto, string AcaoImediata, bool Top3, bool GoAndSee,
+    long Id, int? CriadoPorId, PessoaResumo? CriadoPor, string Problema, string Impacto, string AcaoImediata, bool Top3, bool GoAndSee,
     bool SuporteSolicitado, string Status, string CriadoEm, IReadOnlyList<EscalonamentoNoResumo> Escalonamentos);
 
 public record ResumoResposta(

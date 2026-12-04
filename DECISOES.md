@@ -78,7 +78,7 @@ Cinco índices foram escritos, medidos e **retirados** por não mudarem o plano:
 | 7 | `/health` com banco fora responde 500 e inclui contadores globais | 503, com `status`, `servico` e `banco` | Convenção de sondas |
 | 8 | `override_valor` com vírgula (`4,49`) é lido como 449 | Lido como 4,49 | Correção |
 
-As diferenças 5, 6 e 8 e o estado de banco indisponível da 7 não aparecem na comparação com a carga normal; são cobertas pelos testes.
+As diferenças 5, 6 e 8 e o estado de banco indisponível da 7 não aparecem na comparação com a carga normal. Os testes cobrem o corpo do erro 500 (5), a leitura de `4,49` (8) e o 503 do `/health` (7). A diferença 6 não tem teste próprio: ela decorre de não haver captura de erro nas consultas.
 
 ## O que ficou de fora
 
