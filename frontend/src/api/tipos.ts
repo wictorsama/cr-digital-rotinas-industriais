@@ -161,3 +161,44 @@ export interface Resumo {
   piaps: PiapDaReuniao[]
   comentarios: Comentario[]
 }
+
+export interface Escalonado {
+  id: number
+  nivel_origem: string
+  nivel_destino: string
+  campo_escalonado_id: number | null
+  motivo: string
+  criado_em: string
+}
+
+export interface Piap {
+  id: number
+  planta_id: number
+  reuniao_id: number
+  criado_por: Pessoa | null
+  problema: string
+  impacto: string
+  acao_imediata: string
+  top3: boolean
+  go_and_see: boolean
+  suporte_solicitado: boolean
+  status: string
+  criado_em: string
+  escalonamentos: Escalonado[]
+  comentarios: Comentario[]
+  prioridade: string
+}
+
+export interface Elo {
+  id: number
+  nivel_origem: string
+  nivel_destino: string
+}
+
+export interface Escalonamento extends Escalonado {
+  piap_id: number
+  escalonamento_anterior: Elo | null
+  piap_resumo: { problema: string | null; status: string | null; planta_id: number } | null
+  cadeia_anterior: Elo[]
+  tipo_movimento: string
+}

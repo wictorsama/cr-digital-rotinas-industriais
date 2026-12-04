@@ -173,10 +173,22 @@ blockquote { margin: 8px 0 0; padding-left: 12px; border-left: 3px solid var(--g
 .trilho { height: 8px; background: var(--grade); border-radius: 4px; overflow: hidden; }
 .trilho span { display: block; height: 100%; background: var(--destaque); border-radius: 0 4px 4px 0; }
 
+.grade-piaps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.grade-piaps article { display: flex; flex-direction: column; gap: 8px; overflow-wrap: anywhere; }
+.grade-piaps article > header { margin-bottom: 0; }
+h3 { font-size: 0.8rem; color: var(--texto-2); margin: 6px 0 0; }
+.marcadores { display: flex; flex-wrap: wrap; gap: 6px; }
+.marcadores .marcador { margin-top: 0; }
+
+.linha-do-tempo { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 4px 0; padding: 0; }
+.linha-do-tempo li { position: relative; border: 1px solid var(--borda); border-radius: 8px; padding: 5px 10px; font-variant-numeric: tabular-nums; }
+.linha-do-tempo li + li::before { content: ''; position: absolute; left: -22px; top: 50%; width: 22px; height: 2px; background: var(--grade); }
+.linha-do-tempo li[aria-current] { border-color: var(--destaque); border-width: 2px; font-weight: 700; }
+
 @media (max-width: 1000px) {
   .grade-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grade-graficos { grid-template-columns: minmax(0, 1fr); }
-  .estrutura { grid-template-columns: 76px minmax(0, 1fr); }
+  .grade-graficos, .grade-piaps { grid-template-columns: minmax(0, 1fr); }
+  .estrutura { grid-template-columns: 96px minmax(0, 1fr); }
   .lateral { padding: 16px 8px; }
   .lateral nav a, .tema { flex-direction: column; gap: 4px; font-size: 0.65rem; text-align: center; padding: 8px 2px; }
   .marca { justify-content: center; }

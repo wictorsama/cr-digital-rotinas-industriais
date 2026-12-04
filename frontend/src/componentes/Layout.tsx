@@ -1,4 +1,4 @@
-import { Activity, LayoutDashboard, Moon, Sun, Users } from 'lucide-react'
+import { Activity, ArrowUpFromLine, ClipboardList, LayoutDashboard, Moon, Sun, Users } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router'
 import { useTema } from '../useTema'
@@ -6,6 +6,8 @@ import { useTema } from '../useTema'
 const itens = [
   { para: '/', texto: 'Painel', Icone: LayoutDashboard },
   { para: '/reunioes', texto: 'Reuniões', Icone: Users },
+  { para: '/piaps', texto: 'PIAPS', Icone: ClipboardList },
+  { para: '/escalonamentos', texto: 'Escalonamentos', Icone: ArrowUpFromLine },
 ]
 
 export function Layout({ children }: { children: ReactNode }) {

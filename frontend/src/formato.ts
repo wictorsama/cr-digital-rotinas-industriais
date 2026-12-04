@@ -24,6 +24,7 @@ const PALAVRAS: Record<string, string> = {
   CONCLUIDO: 'Concluído',
   EM_ANALISE: 'Em análise',
   MANUTENCAO: 'Manutenção',
+  P2_MEDIA: 'P2 média',
 }
 
 /** Transforma um código como EM_ANDAMENTO em "Em andamento". */
