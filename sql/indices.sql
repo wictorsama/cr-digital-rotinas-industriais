@@ -5,3 +5,8 @@ CREATE INDEX IF NOT EXISTS ix_reuniao_planta_nivel ON reuniao (planta_id, nivel,
 CREATE INDEX IF NOT EXISTS ix_reuniao_nivel ON reuniao (nivel, id);
 CREATE INDEX IF NOT EXISTS ix_piap_reuniao ON piap (reuniao_id, id);
 CREATE INDEX IF NOT EXISTS ix_plano_acao_reuniao ON plano_acao (reuniao_id);
+
+-- Dashboard: últimos snapshots da planta, medição e meta mais recentes por período e indicador
+CREATE INDEX IF NOT EXISTS ix_snapshot_planta_periodo ON dashboard_snapshot (planta_id, periodo DESC, id DESC);
+CREATE INDEX IF NOT EXISTS ix_indicador_valor_planta_periodo ON indicador_valor (planta_id, periodo, indicador_id, id DESC);
+CREATE INDEX IF NOT EXISTS ix_meta_planta_indicador_periodo ON meta_indicador (planta_id, indicador_id, periodo, id DESC);

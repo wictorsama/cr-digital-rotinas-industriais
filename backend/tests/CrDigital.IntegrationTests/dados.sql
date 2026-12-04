@@ -22,3 +22,19 @@ INSERT INTO plano_acao (id, reuniao_id, planta_id, dono_id, descricao, prazo, st
 INSERT INTO piap (id, planta_id, reuniao_id, criado_por, problema, impacto, acao_imediata, top3, go_and_see, suporte_solicitado, status, criado_em) VALUES
  (1, 1, 1, 1, 'Problema 1', 'Parada de linha', 'Contenção 1', true, true, true, 'ABERTO', '2026-03-10 08:15:00'),
  (2, 1, 1, NULL, 'Problema 2', 'Sem efeito', 'Contenção 2', false, false, false, 'CONCLUIDO', '2026-03-10 08:20:00');
+
+-- Dashboard: planta 1, dois snapshots no mesmo dia e um dia sem medições
+INSERT INTO dashboard_snapshot (id, planta_id, periodo, delay, speed_loss, waste, oee, kpi_json, recalculado) VALUES
+ (1, 1, '2026-03-09', 3, 3, 1, 90, NULL, false),
+ (2, 1, '2026-03-10', 4, 4, 2, 80, '{"tendencia":"QUEDA"}', true),
+ (3, 1, '2026-03-10', 6, 4, 2, 82, '{}', false);
+INSERT INTO indicador_valor (id, planta_id, reuniao_id, indicador_id, periodo, real, acumulado, override_valor, origem, payload) VALUES
+ (1, 1, 1, 4, '2026-03-10', 70, 71, NULL, 'SISTEMA', NULL),
+ (2, 1, 1, 4, '2026-03-10', 90, 89, '80', 'OVERRIDE_MANUAL', NULL),
+ (3, 1, 1, 1, '2026-03-10', 3, 3.1, NULL, 'TELEMETRIA', NULL),
+ (4, 1, 1, 2, '2026-03-10', 12, 11, 'abc', 'TELEMETRIA', NULL),
+ (5, 1, 2, 3, '2026-03-10', 2, 2.2, NULL, 'TELEMETRIA', NULL);
+INSERT INTO meta_indicador (id, planta_id, indicador_id, periodo, valor, tipo_periodo) VALUES
+ (1, 1, 4, '2026-03-10', '85', 'DIA'),
+ (2, 1, 4, '2026-03-10', '88', 'MES'),
+ (3, 1, 1, '2026-03-10', 'sem meta', NULL);
