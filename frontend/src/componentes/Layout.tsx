@@ -1,9 +1,12 @@
-import { Activity, LayoutDashboard, Moon, Sun } from 'lucide-react'
+import { Activity, LayoutDashboard, Moon, Sun, Users } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router'
 import { useTema } from '../useTema'
 
-const itens = [{ para: '/', texto: 'Painel', Icone: LayoutDashboard }]
+const itens = [
+  { para: '/', texto: 'Painel', Icone: LayoutDashboard },
+  { para: '/reunioes', texto: 'Reuniões', Icone: Users },
+]
 
 export function Layout({ children }: { children: ReactNode }) {
   const { escuro, alternar } = useTema()

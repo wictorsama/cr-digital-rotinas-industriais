@@ -147,6 +147,32 @@ th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--gra
 th { color: var(--texto-2); font-weight: 600; }
 .numerico { text-align: right; font-variant-numeric: tabular-nums; }
 
+a { color: var(--destaque); }
+
+.filtros, .paginacao { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.paginacao { justify-content: flex-end; align-items: center; }
+.paginacao .botao { display: inline-flex; align-items: center; gap: 4px; }
+
+.tabela-larga { overflow-x: auto; padding: 4px 8px; }
+td { vertical-align: top; }
+.tabela-larga th, .tabela-larga td { white-space: nowrap; }
+.semaforo { white-space: nowrap; }
+
+.dados { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 0 0 12px; }
+dt { color: var(--texto-2); font-size: 0.8rem; }
+dd { margin: 0; }
+
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista > li { padding: 10px 0; border-top: 1px solid var(--grade); }
+.lista > li:first-child { border-top: 0; }
+.linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+blockquote { margin: 8px 0 0; padding-left: 12px; border-left: 3px solid var(--grade); }
+
+.lista > li.pilar { display: grid; grid-template-columns: 140px minmax(0, 1fr) 90px; align-items: center; gap: 4px 12px; }
+.pilar p { grid-column: 2 / -1; }
+.trilho { height: 8px; background: var(--grade); border-radius: 4px; overflow: hidden; }
+.trilho span { display: block; height: 100%; background: var(--destaque); border-radius: 0 4px 4px 0; }
+
 @media (max-width: 1000px) {
   .grade-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grade-graficos { grid-template-columns: minmax(0, 1fr); }
