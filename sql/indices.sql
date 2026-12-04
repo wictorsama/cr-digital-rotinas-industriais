@@ -20,3 +20,6 @@ CREATE INDEX IF NOT EXISTS ix_comentario_entidade ON comentario (entidade_tipo, 
 -- Trilha de escalonamentos: filtros por nível
 CREATE INDEX IF NOT EXISTS ix_escalonamento_origem ON escalonamento (nivel_origem, id);
 CREATE INDEX IF NOT EXISTS ix_escalonamento_destino ON escalonamento (nivel_destino, id);
+
+-- Resumo da reunião (piap já coberto por ix_piap_reuniao)
+CREATE INDEX IF NOT EXISTS ix_indicador_valor_reuniao ON indicador_valor (reuniao_id, id);

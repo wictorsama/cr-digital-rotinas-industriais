@@ -42,7 +42,7 @@ INSERT INTO meta_indicador (id, planta_id, indicador_id, periodo, valor, tipo_pe
 -- PIAPS 3 a 5: sem filhos e cadeia de escalonamento
 INSERT INTO piap (id, planta_id, reuniao_id, criado_por, problema, impacto, acao_imediata, top3, go_and_see, suporte_solicitado, status, criado_em) VALUES
  (3, 1, 2, 2, 'Problema 3', NULL, NULL, false, false, false, 'EM_ANALISE', '2026-03-10 08:25:00'),
- (4, 2, 3, 4, 'Problema 4', 'Perda de velocidade', 'Contenção 4', false, false, true, 'ABERTO', '2026-03-11 08:15:00');
+ (4, 2, NULL, 4, 'Problema 4', 'Perda de velocidade', 'Contenção 4', false, false, true, 'ABERTO', '2026-03-11 08:15:00');
 INSERT INTO escalonamento (id, piap_id, nivel_origem, nivel_destino, campo_escalonado_id, motivo, criado_em) VALUES
  (1, 1, 'N1', 'N2', NULL, 'Subida 1', '2026-03-10 09:00:00'),
  (2, 1, 'N2', 'N3', 1, 'Subida 2', '2026-03-10 11:00:00'),
@@ -54,3 +54,9 @@ INSERT INTO escalonamento (id, piap_id, nivel_origem, nivel_destino, campo_escal
 INSERT INTO comentario (id, entidade_tipo, entidade_id, pessoa_id, texto, criado_em)
 SELECT n, 'PIAP', 1, CASE WHEN n = 7 THEN NULL ELSE 2 END, 'Comentário PIAP ' || n, timestamp '2026-03-10 12:00:00' + n * interval '1 minute'
 FROM generate_series(1, 7) AS n;
+
+-- Resumo da reunião 1: indicadores já inseridos (ids 1 a 4); comentários de plano e de reunião
+INSERT INTO comentario (id, entidade_tipo, entidade_id, pessoa_id, texto, criado_em) VALUES
+ (20, 'PLANO', 1, 1, 'Comentário do plano', '2026-03-10 13:00:00'),
+ (21, 'REUNIAO', 1, 2, 'Comentário da reunião', '2026-03-10 13:10:00'),
+ (22, 'REUNIAO', 1, NULL, 'Comentário sem autor', '2026-03-10 13:20:00');

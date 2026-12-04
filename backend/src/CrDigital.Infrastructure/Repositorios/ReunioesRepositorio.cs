@@ -41,6 +41,9 @@ public sealed class ReunioesRepositorio(ExecutorSql executor) : IReunioesReposit
             async r => (await r.ReadAsync<ReuniaoLinha>()).AsList(), ct);
     }
 
+    public Task<ResumoDados?> ObterResumoAsync(long id, CancellationToken ct) =>
+        executor.ExecutarAsync(ResumoConsulta.Texto, new { Id = id }, ResumoConsulta.Ler, ct);
+
     private static string? CondicaoDoTurno(string? turno) => turno?.Trim().ToUpperInvariant() switch
     {
         "A" or "MANHA" => "EXTRACT(HOUR FROM inicio) >= 6 AND EXTRACT(HOUR FROM inicio) < 14",

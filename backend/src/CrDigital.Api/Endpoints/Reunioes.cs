@@ -28,5 +28,15 @@ public static class Reunioes
             var itens = linhas.Select(MontagemReunioes.Item).ToList();
             return Results.Json(Paginador.Montar(itens, pagina, relogio.ElapsedMilliseconds, executor.Comandos));
         });
+
+        rotas.MapGet("/api/reunioes/{id}/resumo", async (
+            string id, IReunioesRepositorio repositorio, ExecutorSql executor, CancellationToken ct) =>
+        {
+            var relogio = Stopwatch.StartNew();
+            var dados = await repositorio.ObterResumoAsync(Parametros.ReuniaoId(id), ct);
+            return dados is null
+                ? Results.Json(new ErroResposta("Reunião não encontrada"), statusCode: 404)
+                : Results.Json(MontagemResumo.Montar(dados, relogio.ElapsedMilliseconds, executor.Comandos));
+        });
     }
 }
