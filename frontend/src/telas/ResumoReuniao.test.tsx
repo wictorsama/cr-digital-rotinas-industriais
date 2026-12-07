@@ -69,7 +69,7 @@ describe('ResumoReuniao', () => {
 
     for (const texto of [
       'Sem síntese registrada.', 'Nenhum participante registrado.', 'Nenhum pilar cronometrado.',
-      'Nenhum indicador nesta reunião.', 'Nenhum plano de ação.', 'Nenhum PIAP aberto nesta reunião.', 'Nenhum comentário.',
+      'Nenhum indicador nesta reunião.', 'Nenhum plano de ação.', 'Nenhum PIAP registrado nesta reunião.', 'Nenhum comentário.',
     ]) expect(await screen.findByText(texto)).toBeInTheDocument()
   })
 

@@ -116,7 +116,7 @@ function Conteudo({ dados }: { dados: Resumo }) {
         </ul>
       </Secao>
 
-      <Secao titulo="PIAPS" vazio={piaps.length === 0} textoVazio="Nenhum PIAP aberto nesta reunião.">
+      <Secao titulo="PIAPS" vazio={piaps.length === 0} textoVazio="Nenhum PIAP registrado nesta reunião.">
         <ul className="lista">
           {piaps.map((p) => (
             <li key={p.id}>
