@@ -128,6 +128,7 @@ export interface Plano {
 export interface PiapDaReuniao {
   id: number
   criado_por_id: number | null
+  criado_por: Pessoa | null
   problema: string
   impacto: string
   acao_imediata: string

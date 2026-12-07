@@ -43,7 +43,9 @@ internal static class ResumoConsulta
         FROM plano_acao a JOIN comentario c ON c.entidade_tipo = 'PLANO' AND c.entidade_id = a.id
         WHERE a.reuniao_id = @Id ORDER BY c.id;
 
-        SELECT {Sql.ColunasPiap("p")} FROM piap p WHERE p.reuniao_id = @Id ORDER BY p.id;
+        SELECT {Sql.ColunasPiap("p")}, a.nome AS autor_nome, a.cargo AS autor_cargo
+        FROM piap p LEFT JOIN pessoa a ON a.id = p.criado_por
+        WHERE p.reuniao_id = @Id ORDER BY p.id;
 
         SELECT {Sql.ColunasEscalonamento("e")}
         FROM piap p JOIN escalonamento e ON e.piap_id = p.id

@@ -12,14 +12,14 @@ public class PiapDados
     public bool SuporteSolicitado { get; init; }
     public string Status { get; init; } = "";
     public string CriadoEm { get; init; } = "";
+    public string? AutorNome { get; init; }
+    public string? AutorCargo { get; init; }
 }
 
 public class PiapLinha : PiapDados
 {
     public int PlantaId { get; init; }
     public long ReuniaoId { get; init; }
-    public string? AutorNome { get; init; }
-    public string? AutorCargo { get; init; }
 }
 
 public class EscalonamentoDados

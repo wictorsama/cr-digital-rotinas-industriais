@@ -58,7 +58,7 @@ const ACRESCIMOS = new Set([
   'limit', 'offset', 'tem_mais',
   'itens.prioridade', 'itens.status_tempo', 'itens.tipo_movimento', 'itens.cadeia_anterior',
   'saude_operacional', 'snapshots.total_medicoes',
-  'indicadores.meta', 'piaps.prioridade', 'reuniao.status_tempo',
+  'indicadores.meta', 'piaps.criado_por',
 ]);
 
 // Listas que o legado devolve sem ordem definida (diferença 4).

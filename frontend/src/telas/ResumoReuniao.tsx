@@ -25,7 +25,6 @@ function Conteudo({ dados }: { dados: Resumo }) {
   const { reuniao, participantes, pilares, indicadores, planos_acao: planos, piaps, comentarios } = dados
   const maior = Math.max(0, ...pilares.map((p) => p.timer_segundos))
   const presentes = participantes.filter((p) => p.presente).length
-  const nomes = new Map(participantes.map((p) => [p.pessoa_id, p.nome]))
 
   return (
     <>
@@ -123,7 +122,7 @@ function Conteudo({ dados }: { dados: Resumo }) {
             <li key={p.id}>
               <header className="linha"><strong>{p.problema}</strong>{p.top3 && <span className="marcador">Top 3</span>}</header>
               <p className="secundario">
-                Autor: {(p.criado_por_id !== null && nomes.get(p.criado_por_id)) || 'N/A'} · {rotular(p.status)} · {formatarDataHora(p.criado_em)}
+                Autor: {p.criado_por?.nome ?? 'N/A'} · {rotular(p.status)} · {formatarDataHora(p.criado_em)}
               </p>
               <p>Impacto: {p.impacto || '—'}</p>
               <p>Ação imediata: {p.acao_imediata || '—'}</p>

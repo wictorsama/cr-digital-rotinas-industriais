@@ -23,7 +23,7 @@ const resumo: Resumo = {
     concluido: false, comentarios: [{ texto: 'Peça pedida', criado_em: '2026-03-11 08:00:00' }],
   }],
   piaps: [{
-    id: 9, criado_por_id: 3, problema: 'Parada na envasadora', impacto: 'Parada de linha', acao_imediata: 'Isolar', top3: true,
+    id: 9, criado_por_id: 8, criado_por: { id: 8, nome: 'Bruno Lima', cargo: 'Manutenção' }, problema: 'Parada na envasadora', impacto: 'Parada de linha', acao_imediata: 'Isolar', top3: true,
     go_and_see: false, suporte_solicitado: false, status: 'ABERTO', criado_em: '2026-03-10 08:15:00', escalonamentos: [],
   }],
   comentarios: [{ id: 5, autor: 'N/A', texto: 'Comentário geral', criado_em: '2026-03-10 12:00:00' }],
@@ -57,7 +57,7 @@ describe('ResumoReuniao', () => {
     expect(within(await secao('Indicadores')).getByText('Override')).toBeInTheDocument()
     expect(within(await secao('Planos de ação')).getByText('N/A')).toBeInTheDocument()
     expect(within(await secao('Planos de ação')).getByText('Peça pedida')).toBeInTheDocument()
-    expect(within(await secao('PIAPS')).getByText('Ana Souza', { exact: false })).toBeInTheDocument()
+    expect(within(await secao('PIAPS')).getByText('Bruno Lima', { exact: false })).toBeInTheDocument()
     expect(within(await secao('Comentários')).getByText('Comentário geral')).toBeInTheDocument()
   })
 
