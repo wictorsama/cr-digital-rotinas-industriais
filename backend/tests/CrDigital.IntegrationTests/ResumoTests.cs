@@ -64,6 +64,26 @@ public class ResumoTests(BancoFixture banco)
     }
 
     [Fact]
+    public async Task Override_com_virgula_e_texto_nao_numerico_passam_pela_rota()
+    {
+        await banco.ExecutarSql("""
+            INSERT INTO indicador_valor (id, planta_id, reuniao_id, indicador_id, periodo, real, acumulado, override_valor, origem, payload) VALUES
+             (901, 2, 3, 1, '2026-03-11', 3, 3, '4,49', 'OVERRIDE_MANUAL', NULL),
+             (902, 2, 3, 2, '2026-03-11', 12, 12, 'NaN', 'OVERRIDE_MANUAL', NULL)
+            """);
+        try
+        {
+            var indicadores = (await banco.ObterJson("/api/reunioes/3/resumo")).GetProperty("indicadores");
+            Assert.Equal(4.49, indicadores.ComId(901).Numero("valor_efetivo"));
+            Assert.Equal(12, indicadores.ComId(902).Numero("valor_efetivo"));
+        }
+        finally
+        {
+            await banco.ExecutarSql("DELETE FROM indicador_valor WHERE id IN (901, 902)");
+        }
+    }
+
+    [Fact]
     public async Task Piap_traz_o_autor_mesmo_que_nao_tenha_participado_da_reuniao()
     {
         // A reunião 2 não tem presença registrada; o PIAP 3 foi criado pela pessoa 2.
