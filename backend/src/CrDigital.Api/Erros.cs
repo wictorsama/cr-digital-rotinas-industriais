@@ -1,4 +1,5 @@
 using CrDigital.Core.Contratos;
+using CrDigital.Core.Repositorios;
 using Npgsql;
 
 namespace CrDigital.Api;
@@ -8,6 +9,7 @@ public static class Erros
     public static (int Status, ErroResposta Corpo) Mapear(Exception falha, PathString caminho) => falha switch
     {
         ParametroInvalidoException invalido => (400, invalido.Corpo),
+        ConsultaExcedidaException lenta => (503, new ErroResposta(lenta.Message)),
         // PostgresException significa que o banco respondeu; os demais NpgsqlException são falha de conexão.
         NpgsqlException and not PostgresException => (503, new ErroResposta("Banco indisponível")),
         TimeoutException => (503, new ErroResposta("Banco indisponível")),
