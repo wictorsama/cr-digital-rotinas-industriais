@@ -20,5 +20,6 @@ public static class Saude
                 logs.CreateLogger("Saude").LogError(falha, "Banco indisponível");
                 return Results.Json(new SaudeResposta("erro", Servico, "offline"), statusCode: 503);
             }
-        });
+        }).WithSummary("Estado do serviço e da conexão com o banco")
+            .Produces<SaudeResposta>().Produces<SaudeResposta>(503);
 }

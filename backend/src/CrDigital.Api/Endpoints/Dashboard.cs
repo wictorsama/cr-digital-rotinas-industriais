@@ -23,7 +23,7 @@ public static class Dashboard
             return dados is null
                 ? Results.Json(new ErroResposta("Planta não encontrada"), statusCode: 404)
                 : Results.Json(MontagemDashboard.Montar(dados, relogio.ElapsedMilliseconds, executor.Comandos));
-        });
+        }).Descrever<DashboardResposta>("Indicadores, snapshots e saúde operacional de uma planta", 400, 404);
 
     // Valores fora de 1 a 30 são ignorados, como no contrato original.
     private static int Janela(string? dias) =>

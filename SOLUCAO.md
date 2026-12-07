@@ -50,6 +50,8 @@ dotnet run --project backend/src/CrDigital.Api -c Release
 
 Sobe em `http://localhost:3300`, a mesma porta do legado.
 
+A documentação interativa fica em `http://localhost:3300/swagger`, e o documento OpenAPI em `/openapi/v1.json`. Os dois ficam ativos em qualquer ambiente porque a API só escuta em `localhost`; antes de expô-la na rede, restrinja o acesso.
+
 | Variável | Padrão |
 |---|---|
 | `PORT` | `3300` |
