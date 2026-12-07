@@ -3,6 +3,7 @@ import type { Escalonamento, Pagina } from '../api/tipos'
 import { useConsulta } from '../api/useConsulta'
 import { Estados } from '../componentes/Estados'
 import { Filtro } from '../componentes/Filtro'
+import { Icone } from '../componentes/Icone'
 import { LinhaDoTempo } from '../componentes/LinhaDoTempo'
 import { Paginacao } from '../componentes/Paginacao'
 import { formatarDataHora, rotular } from '../formato'
@@ -43,8 +44,8 @@ export function Escalonamentos() {
 
   return (
     <>
-      <header className="cabecalho">
-        <h1>Escalonamentos</h1>
+      <header className="cartao cabecalho">
+        <h1 className="com-icone"><Icone nome="escala" />Escalonamentos</h1>
         <div className="filtros">
           <Filtro rotulo="Origem" todos="Todas" valor={filtros.valor('nivelOrigem')} opcoes={OPCOES_DE_NIVEL} aoMudar={(v) => filtros.filtrar('nivelOrigem', v)} />
           <Filtro rotulo="Destino" valor={filtros.valor('nivelDestino')} opcoes={OPCOES_DE_NIVEL} aoMudar={(v) => filtros.filtrar('nivelDestino', v)} />

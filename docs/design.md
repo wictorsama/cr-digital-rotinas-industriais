@@ -134,23 +134,18 @@ Corpo sempre com `erro` (mensagens do legado). 400: `plantaId`, `id`, `nivel`, `
 
 Em português, consumindo só a API. Em desenvolvimento, o Vite encaminha `/api` e `/health` ao backend.
 
-### 9.1 Direção visual: painel modular claro
+### 9.1 Direção visual: sala de controle
 
-Pesquisa no Dribbble (buscas por painel industrial, manufatura e OEE). Três famílias aparecem:
+Tema escuro, para leitura em sala de controle, com cartões translúcidos sobre um fundo de aurora e piso quadriculado. O movimento serve à leitura: o que está fora da situação normal pulsa, e o que pede escalonamento tem uma linha em movimento até o N4.
 
-| Família | Avaliação |
-|---|---|
-| Escura e cinematográfica, com foto da planta e tipografia gigante ([exemplo](https://dribbble.com/shots/27755812-Dashboard-Design-Industrial-Plant-Monitoring)) | Impacta, mas depende de imagens que não temos e compete com os dados |
-| Modular clara, com cartões, abas e cor de destaque ([exemplo](https://dribbble.com/shots/27944977-Dashboard-for-Manufacturing-Polyq)) | Lê bem tabelas e textos longos, que são a maior parte do sistema |
-| Tabelas e medidores de OEE ([busca](https://dribbble.com/search/oee-dashboard)) | Densa; medidores circulares ocupam espaço e dificultam comparar |
-
-**Escolha:** modular clara, com modo escuro para uso em sala de controle. Os exemplos servem de referência de organização; nenhum layout, imagem ou marca é copiado.
-
-- **Estrutura:** menu lateral estreito com ícone e texto; cabeçalho com título e seletor de planta; conteúdo em cartões.
-- **Painel:** fileira dos 4 KPIs com número grande; abaixo, um gráfico pequeno por KPI (nunca dois eixos); bloco "Precisa de atenção" com os KPIs fora da meta e a saúde da planta.
-- **Cores:** fundo `#f9f9f9`, cartão `#ffffff`, texto `#191919` e `#666666`, destaque e linhas de gráfico `#257de0`. Semáforo reservado a estado: `#0aac23`, `#fbb315`, `#dc3c3d`, sempre com ícone e texto. Escuro: fundo `#0b0b0b`, cartão `#191919`, texto `#efefef` e `#9c9c9c`, destaque `#338ced`.
+- **Estrutura:** menu lateral com ícone e texto; no tablet, só ícones; no celular, abas na base da tela. Cabeçalho com título e escolha de planta.
+- **Painel:** os 4 KPIs com número grande e a evolução diária em miniatura; mapa das unidades; "Precisa de atenção"; reuniões recentes; um gráfico por KPI (nunca dois eixos).
+- **Mapa das unidades:** um bloco por planta, com OEE e situação do **último dia medido**. O banco não tem linhas de produção, por isso o mapa representa unidades.
+- **Ícones:** desenhados no próprio projeto (SVG), em grade 24.
+- **Cores:** fundo `#05080a`, texto `#f4f7f2` e `#a9b4ae`, destaque `#c8f53c`. Semáforo reservado a estado: `#5ee68a`, `#ffb23e`, `#ff6459`, sempre com ícone e texto.
 - **Tipografia:** fonte de sistema; algarismos tabulares em tabelas.
 - **Gráficos:** linhas de 2 px, grade discreta, dica ao passar o mouse e opção de ver em tabela.
+- **Acessibilidade:** o mapa funciona por teclado, cada unidade tem descrição textual e as animações são desligadas quando o sistema pede menos movimento.
 
 ### 9.2 Telas
 
@@ -158,11 +153,12 @@ Pesquisa no Dribbble (buscas por painel industrial, manufatura e OEE). Três fam
 |---|---|
 | Painel | 4 cartões de KPI com valor efetivo, meta, acumulado, semáforo e marca de override; saúde da planta; tendência dos snapshots (um ponto por dia, o de maior `id`) |
 | Reuniões | Filtros de planta, nível e turno; tabela paginada, mais recentes primeiro |
+| Fábrica | Mapa das unidades e os indicadores do último dia da unidade escolhida |
 | Resumo da reunião | Dados, presença, barras de tempo por pilar, indicadores, planos de ação, PIAPS, comentários |
 | PIAPS | Filtros de status e Top 3; cartões com marcadores, prioridade, escalonamentos e comentários |
 | Escalonamentos | Filtros de nível; linha do tempo N1→N5 |
 
-Toda tela trata carregando, vazio e erro. Layout para desktop, utilizável em tablet.
+Toda tela trata carregando, vazio e erro. Layout para computador, tablet e celular; no celular, a tabela de reuniões vira cartões.
 
 ## 10. Testes
 

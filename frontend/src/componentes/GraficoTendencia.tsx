@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { comUnidade, formatarData, formatarNumero } from '../formato'
 
 export interface Ponto {
@@ -11,6 +11,7 @@ const ALTURA = 120
 const MARGEM = { topo: 8, direita: 8, base: 8, esquerda: 40 }
 
 export function GraficoTendencia({ titulo, unidade, pontos }: { titulo: string; unidade: string; pontos: Ponto[] }) {
+  const hachura = useId()
   const [emTabela, setEmTabela] = useState(false)
   const [destaque, setDestaque] = useState<number | null>(null)
 
@@ -27,6 +28,7 @@ export function GraficoTendencia({ titulo, unidade, pontos }: { titulo: string; 
 
   const apontado = destaque === null ? undefined : pontos[destaque]
   const ultimo = pontos[pontos.length - 1]
+  const linha = pontos.map((p, i) => `${x(i)},${y(p.valor)}`).join(' ')
 
   return (
     <figure className="cartao grafico" aria-label={`Tendência de ${titulo}`}>
@@ -56,7 +58,13 @@ export function GraficoTendencia({ titulo, unidade, pontos }: { titulo: string; 
                 <text className="eixo" x={MARGEM.esquerda - 6} y={y(v) + 3} textAnchor="end">{formatarNumero(v)}</text>
               </g>
             ))}
-            <polyline className="linha" points={pontos.map((p, i) => `${x(i)},${y(p.valor)}`).join(' ')} />
+            <defs>
+              <pattern id={hachura} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect className="hachura" width="3" height="8" />
+              </pattern>
+            </defs>
+            <polygon className="area" fill={`url(#${hachura})`} points={`${x(0)},${ALTURA - MARGEM.base} ${linha} ${x(pontos.length - 1)},${ALTURA - MARGEM.base}`} />
+            <polyline className="linha" pathLength={1} points={linha} />
             {pontos.map((p, i) => (
               <g key={p.periodo} onMouseEnter={() => setDestaque(i)}>
                 <circle data-testid="ponto" className="ponto" cx={x(i)} cy={y(p.valor)} r={destaque === i ? 5 : 3} />

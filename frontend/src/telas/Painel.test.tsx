@@ -43,11 +43,12 @@ function abrir(corpo: () => Response | Promise<Response>, endereco = '/') {
 }
 
 const cartao = (nome: string) => screen.findByRole('article', { name: nome })
+const unidade = (nome: string) => within(screen.getByRole('group', { name: 'Planta' })).getByRole('button', { name: nome })
 
 describe('Painel', () => {
   it('mostra carregando enquanto a API não responde', async () => {
     abrir(() => new Promise<Response>(() => {}))
-    await screen.findByLabelText('Planta')
+    await screen.findByRole('group', { name: 'Planta' })
     expect(screen.getByText('Carregando…')).toBeInTheDocument()
   })
 
@@ -72,6 +73,14 @@ describe('Painel', () => {
     expect(within(oee).getByText('Amarelo')).toBeInTheDocument()
     expect(screen.getAllByRole('article')).toHaveLength(4)
     expect(within(await cartao('Delay')).queryByText('Override')).toBeNull()
+  })
+
+  it('resume no cartão a evolução diária do indicador', async () => {
+    abrir(() => resposta(dashboard([snapshot(2, '2026-03-10', 80, quatroKpis), snapshot(1, '2026-03-09', 90)])))
+
+    const linha = within(await cartao('OEE')).getByTestId('minilinha')
+
+    expect(linha.getAttribute('points')?.split(' ')).toHaveLength(2)
   })
 
   it('mantém o cartão do indicador sem medição no dia', async () => {
@@ -112,7 +121,7 @@ describe('Painel', () => {
     const chamadas = abrir(() => resposta(dashboard([])), '/?planta=999')
     await screen.findByText('Nenhum snapshot para esta planta.')
 
-    expect(screen.getByLabelText('Planta')).toHaveValue('1')
+    expect(unidade('Alfa')).toHaveAttribute('aria-pressed', 'true')
     expect(chamadas).toContain('/api/dashboard/1?dias=30')
     expect(chamadas).not.toContain('/api/dashboard/999?dias=30')
   })
@@ -121,8 +130,27 @@ describe('Painel', () => {
     const chamadas = abrir(() => resposta(dashboard([])))
     await screen.findByText('Nenhum snapshot para esta planta.')
 
-    await userEvent.selectOptions(screen.getByLabelText('Planta'), '2')
+    await userEvent.click(unidade('Beta'))
 
     expect(chamadas).toContain('/api/dashboard/2?dias=30')
+  })
+
+  it('mostra as reuniões recentes da planta escolhida', async () => {
+    const reuniao = {
+      id: 41, planta_id: 1, planta_nome: 'Planta Alfa', nivel: 'N2', data_reuniao: '2026-03-10', dia_semana: 'TER',
+      inicio: '', fim: '', status: 'CONCLUIDA', campo_timer_segundos: 900, resumo_texto: '', total_participantes: 8,
+      total_presentes: 7, total_piaps: 1, total_planos_abertos: 0, status_tempo: 'NO_PRAZO',
+    }
+    const chamadas = simularApi((caminho) => {
+      if (caminho === '/api/plantas') return resposta(plantas)
+      if (caminho.startsWith('/api/reunioes')) return resposta({ total: 1, limit: 3, offset: 0, tem_mais: false, itens: [reuniao] })
+      return resposta(dashboard([]))
+    })
+    render(<MemoryRouter><Painel /></MemoryRouter>)
+
+    const link = await screen.findByRole('link', { name: 'N2 · 10/03/2026' })
+
+    expect(link).toHaveAttribute('href', '/reunioes/41')
+    expect(chamadas).toContain('/api/reunioes?plantaId=1&limit=3&ordem=desc')
   })
 })
