@@ -80,6 +80,21 @@ Cinco índices foram escritos, medidos e **retirados** por não mudarem o plano:
 
 As diferenças 5, 6 e 8 e o estado de banco indisponível da 7 não aparecem na comparação com a carga normal. Os testes cobrem o corpo do erro 500 (5), a leitura de `4,49` (8) e o 503 do `/health` (7). A diferença 6 não tem teste próprio: ela decorre de não haver captura de erro nas consultas.
 
+## Campos vazios no banco
+
+A carga fornecida não tem PIAP sem autor, reunião sem status nem escalonamento sem nível. Se esses casos aparecerem, as respostas diferem do legado, e a comparação automática não os cobre:
+
+| Caso | Legado | Nova API |
+|---|---|---|
+| PIAP sem autor, campo `criado_por_id` | `0` | `null` |
+| Reunião sem status, no resumo | `""` | `"ABERTA"`, como na lista de reuniões |
+| Escalonamento sem nível, dentro de um PIAP | `"N1"` e `"N2"` | `""` |
+| Escalonamento sem nível, em `escalonamento_anterior` | `null` | `""` |
+
+## Limites conhecidos
+
+- **Leituras durante escritas.** Cada requisição envia um comando com várias consultas, no nível de isolamento padrão. Se houver escrita simultânea, as listas de uma mesma resposta podem refletir momentos diferentes. Hoje o sistema só lê; com escrita, uma transação `REPEATABLE READ` resolveria.
+
 ## O que ficou de fora
 
 - **Autenticação e autorização.** As rotas continuam abertas, como no legado. Seria o primeiro item antes de qualquer exposição fora da máquina local.
