@@ -3,6 +3,7 @@ import { useConsulta } from '../api/useConsulta'
 import { CartaoPiap } from '../componentes/CartaoPiap'
 import { Estados } from '../componentes/Estados'
 import { Filtro } from '../componentes/Filtro'
+import { Icone } from '../componentes/Icone'
 import { Paginacao } from '../componentes/Paginacao'
 import { rotular } from '../formato'
 import { useFiltros } from '../useFiltros'
@@ -16,8 +17,8 @@ export function Piaps() {
 
   return (
     <>
-      <header className="cabecalho">
-        <h1>PIAPS</h1>
+      <header className="cartao cabecalho">
+        <h1 className="com-icone"><Icone nome="piap" />PIAPS</h1>
         <div className="filtros">
           <Filtro rotulo="Status" valor={filtros.valor('status')} opcoes={STATUS} aoMudar={(v) => filtros.filtrar('status', v)} />
           <Filtro rotulo="Top 3" valor={filtros.valor('top3')} opcoes={TOP3} aoMudar={(v) => filtros.filtrar('top3', v)} />

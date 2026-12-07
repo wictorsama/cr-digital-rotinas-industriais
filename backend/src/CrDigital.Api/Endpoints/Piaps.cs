@@ -21,5 +21,5 @@ public static class Piaps
 
             var dados = await repositorio.ListarAsync(filtro, pagina, ct);
             return Results.Json(Paginador.Montar(MontagemPiaps.Itens(dados), pagina, relogio.ElapsedMilliseconds, executor.Comandos));
-        });
+        }).Descrever<ListaPaginada<PiapItem>>("PIAPS com autor, escalonamentos e comentários", 400);
 }

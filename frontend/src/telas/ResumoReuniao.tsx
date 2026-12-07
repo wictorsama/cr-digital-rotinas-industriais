@@ -4,6 +4,7 @@ import type { Resumo } from '../api/tipos'
 import { useConsulta } from '../api/useConsulta'
 import { BarraPilar } from '../componentes/BarraPilar'
 import { Estados } from '../componentes/Estados'
+import { Icone } from '../componentes/Icone'
 import { Semaforo } from '../componentes/Semaforo'
 import { comUnidade, formatarData, formatarDataHora, formatarDuracao, rotular } from '../formato'
 
@@ -153,8 +154,8 @@ export function ResumoReuniao() {
 
   return (
     <>
-      <header className="cabecalho">
-        <h1>Reunião #{id}</h1>
+      <header className="cartao cabecalho">
+        <h1 className="com-icone"><Icone nome="reuniao" />Reunião #{id}</h1>
         <Link to="/reunioes">Voltar para a lista</Link>
       </header>
       <Estados carregando={consulta.carregando} erro={consulta.erro} aoTentar={consulta.recarregar}>

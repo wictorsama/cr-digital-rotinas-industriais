@@ -24,5 +24,5 @@ public static class Escalonamentos
             var dados = await repositorio.ListarAsync(filtro, pagina, ct);
             return Results.Json(Paginador.Montar(
                 MontagemEscalonamentos.Itens(dados), pagina, relogio.ElapsedMilliseconds, executor.Comandos));
-        });
+        }).Descrever<ListaPaginada<EscalonamentoItem>>("Escalonamentos com a cadeia anterior", 400);
 }

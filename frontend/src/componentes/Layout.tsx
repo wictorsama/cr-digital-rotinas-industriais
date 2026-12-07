@@ -1,33 +1,44 @@
-import { Activity, ArrowUpFromLine, ClipboardList, LayoutDashboard, Moon, Sun, Users } from 'lucide-react'
-import type { ReactNode } from 'react'
+import type { PointerEvent, ReactNode } from 'react'
 import { NavLink } from 'react-router'
-import { useTema } from '../useTema'
+import { Icone, type NomeDoIcone } from './Icone'
 
-const itens = [
-  { para: '/', texto: 'Painel', Icone: LayoutDashboard },
-  { para: '/reunioes', texto: 'Reuniões', Icone: Users },
-  { para: '/piaps', texto: 'PIAPS', Icone: ClipboardList },
-  { para: '/escalonamentos', texto: 'Escalonamentos', Icone: ArrowUpFromLine },
+const itens: { para: string; texto: string; curto?: string; icone: NomeDoIcone }[] = [
+  { para: '/', texto: 'Painel', icone: 'painel' },
+  { para: '/fabrica', texto: 'Fábrica', icone: 'fabrica' },
+  { para: '/reunioes', texto: 'Reuniões', icone: 'reuniao' },
+  { para: '/piaps', texto: 'PIAPS', icone: 'piap' },
+  { para: '/escalonamentos', texto: 'Escalonamentos', curto: 'Escalas', icone: 'escala' },
 ]
 
+// Reflexo no vidro, acompanhando o ponteiro.
+function iluminar(evento: PointerEvent) {
+  const cartao = (evento.target as Element).closest<HTMLElement>('.cartao')
+  if (!cartao) return
+  const caixa = cartao.getBoundingClientRect()
+  cartao.style.setProperty('--mx', `${evento.clientX - caixa.left}px`)
+  cartao.style.setProperty('--my', `${evento.clientY - caixa.top}px`)
+}
+
 export function Layout({ children }: { children: ReactNode }) {
-  const { escuro, alternar } = useTema()
   return (
-    <div className="estrutura">
+    <div className="estrutura" onPointerMove={iluminar}>
+      <div className="cena" aria-hidden="true">
+        <i className="aurora aurora-1" />
+        <i className="aurora aurora-2" />
+        <i className="aurora aurora-3" />
+        <i className="piso" />
+      </div>
       <aside className="lateral">
-        <p className="marca"><Activity size={22} aria-hidden="true" /><span>CR Digital</span></p>
+        <p className="marca"><Icone nome="fabrica" /><span>CR Digital</span></p>
         <nav aria-label="Principal">
-          {itens.map(({ para, texto, Icone }) => (
-            <NavLink key={para} to={para} end={para === '/'}>
-              <Icone size={20} aria-hidden="true" />
-              <span>{texto}</span>
+          {itens.map(({ para, texto, curto, icone }) => (
+            <NavLink key={para} to={para} end={para === '/'} aria-label={texto} title={texto}>
+              <Icone nome={icone} />
+              <span className="rotulo">{texto}</span>
+              <span className="rotulo-curto">{curto ?? texto}</span>
             </NavLink>
           ))}
         </nav>
-        <button type="button" className="botao botao-leve tema" onClick={alternar}>
-          {escuro ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
-          <span>{escuro ? 'Modo claro' : 'Modo escuro'}</span>
-        </button>
       </aside>
       <main>{children}</main>
     </div>

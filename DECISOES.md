@@ -91,6 +91,12 @@ A carga fornecida não tem PIAP sem autor, reunião sem status nem escalonamento
 | Escalonamento sem nível, dentro de um PIAP | `"N1"` e `"N2"` | `""` |
 | Escalonamento sem nível, em `escalonamento_anterior` | `null` | `""` |
 
+## Mapa das unidades
+
+O mapa pede `/api/dashboard/{id}?dias=1` para cada planta (12 requisições em paralelo, cada uma com uma ida ao banco), sem rota nova. Cada bloco aparece quando a sua resposta chega, e a falha de uma não afeta as outras. Se o número de plantas crescer, vale criar uma rota que devolva a situação de todas numa só consulta.
+
+A situação do mapa usa só o **último dia**. A saúde do bloco "Precisa de atenção" usa a média dos últimos 30 snapshots, como o painel já fazia, e por isso as duas podem diferir para a mesma planta. Na carga fornecida, a janela de 30 snapshots classifica as 12 unidades como críticas; o último dia distingue entre elas. Cada tela diz qual recorte está mostrando.
+
 ## Limites conhecidos
 
 - **Leituras durante escritas.** Cada requisição envia um comando com várias consultas, no nível de isolamento padrão. Se houver escrita simultânea, as listas de uma mesma resposta podem refletir momentos diferentes. Hoje o sistema só lê; com escrita, uma transação `REPEATABLE READ` resolveria.

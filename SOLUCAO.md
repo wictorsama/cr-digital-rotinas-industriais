@@ -10,6 +10,32 @@ scripts/    Carga, índices e comparação com o legado
 legado/     Sistema de referência, sem alterações
 ```
 
+## Telas
+
+### Computador
+
+![Painel com indicadores, mapa das unidades e reuniões recentes](docs/imagens/painel.jpg)
+
+| Fábrica viva | PIAPS |
+|---|---|
+| ![Mapa das unidades e detalhe da unidade escolhida](docs/imagens/fabrica.jpg) | ![Anomalias com prioridade, escalonamentos e comentários](docs/imagens/piaps.jpg) |
+
+![Resumo de uma reunião: dados, presença e tempo por pilar](docs/imagens/reuniao.jpg)
+
+### Celular
+
+| Painel | Fábrica viva | Reuniões |
+|---|---|---|
+| <img src="docs/imagens/celular-painel.jpg" width="260" alt="Painel no celular"> | <img src="docs/imagens/celular-fabrica.jpg" width="260" alt="Mapa das unidades no celular"> | <img src="docs/imagens/celular-reunioes.jpg" width="260" alt="Reuniões em cartões no celular"> |
+
+As imagens usam a carga de dados fictícios fornecida.
+
+## Arquitetura
+
+![Contêineres do sistema](docs/arquitetura/c4-2-conteineres.svg)
+
+Os demais níveis do modelo C4 (contexto, componentes e fluxo de uma requisição), com observações, estão em [docs/arquitetura.md](docs/arquitetura.md).
+
 ## Pré-requisitos
 
 - Docker com Compose, em execução
@@ -49,6 +75,8 @@ dotnet run --project backend/src/CrDigital.Api -c Release
 ```
 
 Sobe em `http://localhost:3300`, a mesma porta do legado.
+
+A documentação interativa fica em `http://localhost:3300/swagger`, e o documento OpenAPI em `/openapi/v1.json`. Os dois ficam ativos em qualquer ambiente porque a API só escuta em `localhost`; antes de expô-la na rede, restrinja o acesso.
 
 | Variável | Padrão |
 |---|---|

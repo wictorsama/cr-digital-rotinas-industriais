@@ -3,6 +3,7 @@ import type { Pagina, Planta, Reuniao } from '../api/tipos'
 import { useConsulta } from '../api/useConsulta'
 import { Estados } from '../componentes/Estados'
 import { Filtro } from '../componentes/Filtro'
+import { Icone } from '../componentes/Icone'
 import { Paginacao } from '../componentes/Paginacao'
 import { SituacaoTempo } from '../componentes/SituacaoTempo'
 import { formatarData, formatarDuracao, rotular } from '../formato'
@@ -24,19 +25,19 @@ function Tabela({ itens }: { itens: Reuniao[] }) {
         <tbody>
           {itens.map((r) => (
             <tr key={r.id}>
-              <td><Link to={`/reunioes/${r.id}`}>#{r.id}</Link></td>
-              <td>{formatarData(r.data_reuniao)}</td>
-              <td>{r.planta_nome}</td>
-              <td>{r.nivel}</td>
-              <td>{rotular(r.status)}</td>
-              <td>
+              <td data-rotulo="Reunião"><Link to={`/reunioes/${r.id}`}>#{r.id}</Link></td>
+              <td data-rotulo="Data">{formatarData(r.data_reuniao)}</td>
+              <td data-rotulo="Planta">{r.planta_nome}</td>
+              <td data-rotulo="Nível">{r.nivel}</td>
+              <td data-rotulo="Status">{rotular(r.status)}</td>
+              <td data-rotulo="Duração">
                 {formatarDuracao(r.campo_timer_segundos)}
                 <br />
                 <SituacaoTempo codigo={r.status_tempo} />
               </td>
-              <td className="numerico">{r.total_presentes} de {r.total_participantes}</td>
-              <td className="numerico">{r.total_piaps}</td>
-              <td className="numerico">{r.total_planos_abertos}</td>
+              <td data-rotulo="Presença" className="numerico">{r.total_presentes} de {r.total_participantes}</td>
+              <td data-rotulo="PIAPS" className="numerico">{r.total_piaps}</td>
+              <td data-rotulo="Planos abertos" className="numerico">{r.total_planos_abertos}</td>
             </tr>
           ))}
         </tbody>
@@ -52,8 +53,8 @@ export function Reunioes() {
 
   return (
     <>
-      <header className="cabecalho">
-        <h1>Reuniões</h1>
+      <header className="cartao cabecalho">
+        <h1 className="com-icone"><Icone nome="reuniao" />Reuniões</h1>
         <div className="filtros">
           <Filtro
             rotulo="Planta"

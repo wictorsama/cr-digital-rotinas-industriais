@@ -1,11 +1,16 @@
-import { useSearchParams } from 'react-router'
-import type { Cor, Dashboard, Kpi, Planta, Snapshot } from '../api/tipos'
+import type { Dashboard, Kpi, Snapshot } from '../api/tipos'
 import { useConsulta } from '../api/useConsulta'
 import { CartaoKpi } from '../componentes/CartaoKpi'
 import { Estados } from '../componentes/Estados'
 import { GraficoTendencia } from '../componentes/GraficoTendencia'
+import { Icone } from '../componentes/Icone'
+import { QuadroDoMapa } from '../componentes/QuadroDoMapa'
+import { ReunioesRecentes } from '../componentes/ReunioesRecentes'
 import { Semaforo } from '../componentes/Semaforo'
+import { SeletorDePlanta } from '../componentes/SeletorDePlanta'
 import { comUnidade, formatarData } from '../formato'
+import { SAUDE } from '../saude'
+import { usePlanta } from '../usePlanta'
 
 const INDICADORES = [
   { nome: 'OEE', campo: 'oee' },
@@ -13,13 +18,6 @@ const INDICADORES = [
   { nome: 'Speed Loss', campo: 'speed_loss' },
   { nome: 'Waste', campo: 'waste' },
 ] as const
-
-const SAUDE: Record<string, { cor: Cor; texto: string }> = {
-  ESTAVEL_N1: { cor: 'VERDE', texto: 'Estável (N1)' },
-  OBSERVACAO_N2: { cor: 'AMARELO', texto: 'Observação (N2)' },
-  ATENCAO_REVISAR_N3: { cor: 'AMARELO', texto: 'Atenção: revisar no N3' },
-  CRITICO_ESCALONAR_N4: { cor: 'VERMELHO', texto: 'Crítico: escalonar ao N4' },
-}
 
 // Quando há mais de um snapshot no mesmo dia, vale o de maior id.
 function umPorDia(snapshots: Snapshot[]) {
@@ -44,17 +42,20 @@ function Conteudo({ dados }: { dados: Dashboard }) {
 
   return (
     <>
-      <p className="secundario">Medições de {formatarData(recente.periodo)}</p>
-      <div className="grade-kpis">
-        {INDICADORES.map(({ nome }) => (
-          <CartaoKpi key={nome} nome={nome} kpi={recente.kpis.find((k) => k.nome === nome)} />
-        ))}
+      <div className="area-kpis">
+        <p className="secundario">Medições de {formatarData(recente.periodo)}</p>
+        <div className="grade-kpis">
+          {INDICADORES.map(({ nome, campo }) => (
+            <CartaoKpi key={nome} nome={nome} kpi={recente.kpis.find((k) => k.nome === nome)} serie={dias.map((s) => s[campo])} />
+          ))}
+        </div>
       </div>
       <section className="cartao atencao" aria-labelledby="titulo-atencao">
         <header>
-          <h2 id="titulo-atencao">Precisa de atenção</h2>
+          <h2 id="titulo-atencao" className="com-icone"><Icone nome="piap" />Precisa de atenção</h2>
           {saude && <Semaforo cor={saude.cor} rotulo={saude.texto} />}
         </header>
+        <p className="secundario">Saúde calculada sobre os últimos {dados.snapshots.length} snapshots.</p>
         {atencao.length === 0 ? (
           <p className="secundario">Nenhum indicador fora da meta no dia.</p>
         ) : (
@@ -94,23 +95,14 @@ function DaPlanta({ id }: { id: string }) {
 }
 
 export function Painel() {
-  const plantas = useConsulta<Planta[]>('/api/plantas')
-  const [parametros, setParametros] = useSearchParams()
-  const pedida = parametros.get('planta')
-  const existe = plantas.dados?.some((p) => String(p.id) === pedida)
-  const escolhida = pedida && existe ? pedida : String(plantas.dados?.[0]?.id ?? '')
+  const { plantas, escolhida, escolher } = usePlanta()
 
   return (
     <>
-      <header className="cabecalho">
-        <h1>Painel</h1>
+      <header className="cartao cabecalho">
+        <h1 className="com-icone"><Icone nome="painel" />Painel</h1>
         {plantas.dados && plantas.dados.length > 0 && (
-          <label className="campo">
-            <span>Planta</span>
-            <select value={escolhida} onChange={(e) => setParametros({ planta: e.target.value })}>
-              {plantas.dados.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}
-            </select>
-          </label>
+          <SeletorDePlanta plantas={plantas.dados} escolhida={escolhida} aoEscolher={escolher} />
         )}
       </header>
       <Estados
@@ -120,7 +112,13 @@ export function Painel() {
         textoVazio="Nenhuma planta cadastrada."
         aoTentar={plantas.recarregar}
       >
-        {() => <DaPlanta id={escolhida} />}
+        {() => (
+          <div className="painel">
+            <DaPlanta id={escolhida} />
+            <QuadroDoMapa plantas={plantas.dados!} escolhida={escolhida} aoEscolher={escolher} />
+            <ReunioesRecentes planta={escolhida} />
+          </div>
+        )}
       </Estados>
     </>
   )
