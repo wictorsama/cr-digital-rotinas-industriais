@@ -32,7 +32,7 @@ public sealed class EscalonamentosRepositorio(ExecutorSql executor) : IEscalonam
             cadeia AS (
                 SELECT p.id AS raiz, a.id, a.nivel_origem, a.nivel_destino, a.campo_escalonado_id,
                        1 AS profundidade, ARRAY[p.id, a.id] AS visitados
-                FROM pagina p JOIN escalonamento a ON a.id = p.campo_escalonado_id AND a.id <> p.id
+                FROM pagina p JOIN escalonamento a ON a.id = p.campo_escalonado_id
                 UNION ALL
                 SELECT c.raiz, a.id, a.nivel_origem, a.nivel_destino, a.campo_escalonado_id,
                        c.profundidade + 1, c.visitados || a.id

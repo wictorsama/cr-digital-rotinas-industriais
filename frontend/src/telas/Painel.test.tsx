@@ -108,6 +108,15 @@ describe('Painel', () => {
     expect(linhas).toEqual(['09/03/202690%', '10/03/202682%'])
   })
 
+  it('usa a primeira planta quando o endereço traz uma que não existe', async () => {
+    const chamadas = abrir(() => resposta(dashboard([])), '/?planta=999')
+    await screen.findByText('Nenhum snapshot para esta planta.')
+
+    expect(screen.getByLabelText('Planta')).toHaveValue('1')
+    expect(chamadas).toContain('/api/dashboard/1?dias=30')
+    expect(chamadas).not.toContain('/api/dashboard/999?dias=30')
+  })
+
   it('consulta a planta escolhida no seletor', async () => {
     const chamadas = abrir(() => resposta(dashboard([])))
     await screen.findByText('Nenhum snapshot para esta planta.')

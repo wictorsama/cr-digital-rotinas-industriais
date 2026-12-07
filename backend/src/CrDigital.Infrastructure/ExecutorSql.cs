@@ -1,3 +1,4 @@
+using CrDigital.Core.Repositorios;
 using Dapper;
 using Npgsql;
 
@@ -13,8 +14,16 @@ public sealed class ExecutorSql(NpgsqlDataSource fonte)
     {
         await using var conexao = await fonte.OpenConnectionAsync(ct);
         Comandos++;
-        await using var resultados = await conexao.QueryMultipleAsync(
-            new CommandDefinition(sql, parametros, cancellationToken: ct));
-        return await ler(resultados);
+        // Só a execução é traduzida: um tempo esgotado ao conectar continua sendo banco indisponível.
+        try
+        {
+            await using var resultados = await conexao.QueryMultipleAsync(
+                new CommandDefinition(sql, parametros, cancellationToken: ct));
+            return await ler(resultados);
+        }
+        catch (NpgsqlException falha) when (falha.InnerException is TimeoutException)
+        {
+            throw new ConsultaExcedidaException(falha);
+        }
     }
 }

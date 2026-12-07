@@ -33,7 +33,7 @@ Referências: `README.md`, `docs/use-cases.md`, `sql/schema.sql`, `legado/`.
 
 ## 3. Restrições
 
-- .NET 10 LTS; PostgreSQL 16 do `docker-compose.yml`; Node.js 20+.
+- .NET 10 LTS; PostgreSQL 16 do `docker-compose.yml`; Node.js 22.12+ (exigido pelas ferramentas da interface).
 - `sql/schema.sql`, `sql/dados/`, `scripts/` existentes e `legado/` não são alterados.
 - Variáveis de ambiente iguais às do legado: `PORT` (padrão 3300), `PGR_DB_HOST`, `PGR_DB_PORT`, `PGR_DB_NAME`, `PGR_DB_USER`, `PGR_DB_PASSWORD`, com os mesmos padrões.
 - Dados são fictícios.
@@ -109,7 +109,7 @@ Snapshots repetidos para a mesma planta e dia são mantidos na API, como no lega
 
 ### 6.3 Erros
 
-Corpo sempre com `erro` (mensagens do legado). 400: `plantaId`, `id`, `nivel`, `status`, `nivelOrigem`, `nivelDestino`, `limit`, `offset`, `ordem` inválidos, inclusive número fora do intervalo do tipo. 404: reunião ou planta inexistente, rota desconhecida. 405: método diferente de `GET`. 503: banco indisponível. 500: inesperado.
+Corpo sempre com `erro` (mensagens do legado). 400: `plantaId`, `id`, `nivel`, `status`, `nivelOrigem`, `nivelDestino`, `limit`, `offset`, `ordem` inválidos, inclusive número fora do intervalo do tipo. 404: reunião ou planta inexistente, rota desconhecida. 405: método diferente de `GET`. 503: banco indisponível, ou consulta que excedeu o tempo limite (com mensagem própria). 500: inesperado.
 
 ## 7. Regras de negócio (no Core, com testes)
 

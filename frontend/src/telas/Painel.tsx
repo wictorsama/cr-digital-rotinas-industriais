@@ -96,7 +96,9 @@ function DaPlanta({ id }: { id: string }) {
 export function Painel() {
   const plantas = useConsulta<Planta[]>('/api/plantas')
   const [parametros, setParametros] = useSearchParams()
-  const escolhida = parametros.get('planta') ?? String(plantas.dados?.[0]?.id ?? '')
+  const pedida = parametros.get('planta')
+  const existe = plantas.dados?.some((p) => String(p.id) === pedida)
+  const escolhida = pedida && existe ? pedida : String(plantas.dados?.[0]?.id ?? '')
 
   return (
     <>

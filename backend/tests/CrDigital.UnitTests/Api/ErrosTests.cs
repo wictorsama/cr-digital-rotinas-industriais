@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.Json;
 using CrDigital.Api;
 using CrDigital.Core.Contratos;
+using CrDigital.Core.Dados;
 using CrDigital.Core.Repositorios;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -79,6 +80,30 @@ public class ErrosTests : IClassFixture<WebApplicationFactory<Program>>
         Assert.Equal(500, status);
         Assert.Equal(new ErroResposta(mensagem), corpo);
     }
+
+    private sealed class PiapsComDefeito : IPiapsRepositorio
+    {
+        public Task<PiapsDados> ListarAsync(FiltroPiaps filtro, Pagina pagina, CancellationToken ct) =>
+            Task.FromException<PiapsDados>(new InvalidOperationException("segredo"));
+    }
+
+    [Fact]
+    public async Task Falha_inesperada_pela_rota_responde_500_sem_detalhe()
+    {
+        var cliente = _fabrica
+            .WithWebHostBuilder(b => b.ConfigureTestServices(s => s.AddSingleton<IPiapsRepositorio>(new PiapsComDefeito())))
+            .CreateClient();
+
+        var (status, corpo) = await Ler(cliente.GetAsync("/api/piaps"));
+
+        Assert.Equal(HttpStatusCode.InternalServerError, status);
+        Assert.Equal(new Dictionary<string, string> { ["erro"] = "Erro ao consultar PIAPS" }, corpo);
+    }
+
+    [Fact]
+    public void Consulta_que_estoura_o_tempo_tem_mensagem_propria() =>
+        Assert.Equal((503, new ErroResposta("Consulta excedeu o tempo limite")),
+            Erros.Mapear(new ConsultaExcedidaException(new TimeoutException()), "/api/piaps"));
 
     [Fact]
     public void Falha_de_conexao_responde_503()
