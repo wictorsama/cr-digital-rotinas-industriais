@@ -17,7 +17,8 @@ public static class MontagemEscalonamentos
                 e.Id, e.PiapId, e.NivelOrigem, e.NivelDestino, e.CampoEscalonadoId, cadeia.FirstOrDefault(),
                 e.Motivo, e.CriadoEm,
                 e.PiapPlantaId is { } planta ? new PiapResumo(e.PiapProblema, e.PiapStatus, planta) : null,
-                cadeia, Niveis.ClassificarSalto(e.NivelOrigem, e.NivelDestino));
+                // Um registro que aponta para si é o próprio anterior, mas não faz parte da cadeia.
+                cadeia.Where(x => x.Id != e.Id).ToList(), Niveis.ClassificarSalto(e.NivelOrigem, e.NivelDestino));
         }).ToList();
     }
 }

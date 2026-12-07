@@ -45,6 +45,17 @@ public sealed class BancoFixture : IAsyncLifetime
 
     public HttpClient CriarCliente() => _fabrica!.CreateClient();
 
+    public string ConnectionString => _container.GetConnectionString();
+
+    /// <summary>Para linhas que um teste precisa só para si; quem insere remove ao terminar.</summary>
+    public async Task ExecutarSql(string sql)
+    {
+        await using var conexao = new NpgsqlConnection(ConnectionString);
+        await conexao.OpenAsync();
+        await using var comando = new NpgsqlCommand(sql, conexao);
+        await comando.ExecuteNonQueryAsync();
+    }
+
     public async Task<JsonElement> ObterJson(string caminho, HttpStatusCode esperado = HttpStatusCode.OK)
     {
         var resposta = await CriarCliente().GetAsync(caminho);
